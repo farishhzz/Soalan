@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Soalan</title>
 </head>
 <body>
     <h1>Welcome to Soalan</h1>
-    <p>Practise questions and check your results!</p>
-
+    <p th:text="${message}">Ayat akan keluar sini</p>
+    <p th:text="'Hai, ' + ${name} + '!'">Ayat akan keluar sini</p>
 </body>
 </html>
