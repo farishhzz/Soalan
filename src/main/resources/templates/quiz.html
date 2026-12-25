@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th = "http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Soalan</title>
+</head>
+<body>
+    <h1> Soalan</h1>
+    <p th:text="${question}">Soalan</p>
+    <ul>
+        <li th:text="${optionA}"></li>
+        <li th:text="${optionB}"></li>
+        <li th:text="${optionC}"></li>
+    </ul>
+</body>
+</html>
