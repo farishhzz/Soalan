@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>Keputusan</title>
 </head>
+
 <body>
     <h1>Keputusan</h1>
-    <p th:text="'Jawapan anda: ' + ${answer}">Jawapan anda: </p>
-    <p th:text="'Keputusan: ' + ${result}">Keputusan: </p>
+    <p th:text="'Markah: ' + ${score} + '/' + ${total}">Markah</p>
     <a th:href="@{/quiz}">Cuba lagi</a>
 </body>
+
 </html>

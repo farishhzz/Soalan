@@ -1,4 +1,5 @@
 package com.soalan;
+import java.util.Map;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -42,13 +43,16 @@ public class HomeController {
     }
 
     @PostMapping("/quiz")
-    public String checkAnswer(@RequestParam String answer, Model model) {
-        model.addAttribute("answer", answer);
-        if (answer.equals("A")) {
-            model.addAttribute("result", "Betul!");
-        } else {
-            model.addAttribute("result", "Salah, cuba lagi.");
+    public String checkAnswer(@RequestParam Map<String, String> form, Model model) {
+        int score =0;
+        for (int i = 0; i < questions.length; i++){
+            String picked = form.get("q" + i);
+            if (String.valueOf(correctAnswers[i]).equals(picked)){
+                score++;
+            }
         }
+        model.addAttribute("score", score); 
+        model.addAttribute("total", questions.length);
         return "result";
     }
 }
