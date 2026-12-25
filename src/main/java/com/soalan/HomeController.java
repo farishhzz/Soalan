@@ -9,6 +9,24 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class HomeController {
 
+    private String[] questions = {
+        "Apakah warna bendera Malaysia?",
+        "Planet mana yang paling besar dalam sistem suria kita?",
+        "Apakah ibu negara Jepun?",
+        "Siapakah penulis novel 'Harry Potter'?",
+        "Haiwan yang tidur pada waktu siang dan aktif pada waktu malam dipanggil?"
+    };
+
+    private String[][] options = {
+        {"Merah, Putih, Biru, Kuning", "Merah, Putih, Hijau, Kuning", "Biru, Putih, Merah, Jingga"},
+        {"Bumi", "Musytari", "Zuhal"},
+        {"Tokyo", "Kyoto", "Osaka"},
+        {"George R.R. Martin", "Stephen King", "J.K. Rowling"},
+        {"Diurnal", "Nocturnal", "Crepuscular"}
+    };
+
+    private String[] correctAnswers = {"0", "1", "0", "2", "1"};
+
     @GetMapping("/")
     public String home(Model model) {
         model.addAttribute("message", "Hai, selamat datang ke Soalan!");
@@ -18,10 +36,8 @@ public class HomeController {
 
     @GetMapping("/quiz")
     public String quiz(Model model){
-        model.addAttribute("question", "Apakah warna bendera Malaysia?");
-        model.addAttribute("optionA", "Merah, Putih, Biru, Kuning");
-        model.addAttribute("optionB", "Merah, Putih, Hijau, Kuning");
-        model.addAttribute("optionC", "Biru, Putih, Merah, Jingga");
+        model.addAttribute("questions", questions);
+        model.addAttribute("options", options);
         return "quiz";
     }
 

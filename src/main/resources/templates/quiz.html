@@ -7,25 +7,19 @@
 </head>
 
 <body>
-    <h1> Soalan</h1>
-    <p th:text="${question}">Soalan</p>
+    <h1> Soalan Harian</h1>
+    
     <form th:action="@{/quiz}" method="post">
-        <label>
-            <input type="radio" name="answer" value="A">
-            <span th:text="${optionA}"></span>
-        </label>
-        <br>
+        <div th:each="question, q : ${questions}">
+            <p th:text="${question}"></p>
 
-        <label>
-            <input type="radio" name="answer" value="B">
-            <span th:text="${optionB}"></span>
-        </label>
-        <br>
-        <label>
-            <input type="radio" name="answer" value="C">
-            <span th:text="${optionC}"></span>
-        </label>
-        <br>
+            <div th:each="option, o : ${options[q.index]}">
+                <label>
+                    <input type="radio" th:name="'q' + ${q.index}" th:value="${o.index}">
+                    <span th:text="${option}"></span>
+                </label>
+            </div>
+                
 
         
         
