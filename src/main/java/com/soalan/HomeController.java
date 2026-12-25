@@ -15,7 +15,12 @@ public class HomeController {
         "Planet mana yang paling besar dalam sistem suria kita?",
         "Apakah ibu negara Jepun?",
         "Siapakah penulis novel 'Harry Potter'?",
-        "Haiwan yang tidur pada waktu siang dan aktif pada waktu malam dipanggil?"
+        "Haiwan yang tidur pada waktu siang dan aktif pada waktu malam dipanggil?",
+        "Apakah nombor perdana terkecil?",
+        "Apakah sumber tenaga pertama bagi proses fotosintesis?",
+        "Siapakah pengeluar wang kertas Malaysia?",
+        "Tahun lompat berlaku setiap berapa tahun?",
+        "Apakah tempat yang paling dalam di dunia?"
     };
 
     private String[][] options = {
@@ -23,10 +28,15 @@ public class HomeController {
         {"Bumi", "Musytari", "Zuhal"},
         {"Tokyo", "Kyoto", "Osaka"},
         {"George R.R. Martin", "Stephen King", "J.K. Rowling"},
-        {"Diurnal", "Nocturnal", "Crepuscular"}
+        {"Diurnal", "Nocturnal", "Crepuscular"},
+        {"1", "2", "3"},
+        {"Matahari", "Karbon Dioksida", "Nasi"},
+        {"Bank Islam Malaysia", "Bank Rakyat Malaysia", "Bank Negara Malaysia"},
+        {"4", "5", "6"},
+        {"Grand Canyon", "Mariana Trench", "Dead Sea"}
     };
 
-    private String[] correctAnswers = {"0", "1", "0", "2", "1"};
+    private String[] correctAnswers = {"0", "1", "0", "2", "1", "1", "0", "2", "0", "1"};
 
     @GetMapping("/")
     public String home(Model model) {
