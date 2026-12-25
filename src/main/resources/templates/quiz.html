@@ -1,16 +1,37 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th = "http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>Soalan</title>
 </head>
+
 <body>
     <h1> Soalan</h1>
     <p th:text="${question}">Soalan</p>
-    <ul>
-        <li th:text="${optionA}"></li>
-        <li th:text="${optionB}"></li>
-        <li th:text="${optionC}"></li>
-    </ul>
+    <form th:action="@{/quiz}" method="post">
+        <label>
+            <input type="radio" name="answer" value="A">
+            <span th:text="${optionA}"></span>
+        </label>
+        <br>
+
+        <label>
+            <input type="radio" name="answer" value="B">
+            <span th:text="${optionB}"></span>
+        </label>
+        <br>
+        <label>
+            <input type="radio" name="answer" value="C">
+            <span th:text="${optionC}"></span>
+        </label>
+        <br>
+
+        
+        
+
+        <button type="submit">Hantar</button>
+    </form>
 </body>
+
 </html>
