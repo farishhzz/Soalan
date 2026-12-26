@@ -10,6 +10,7 @@
     <h1>Keputusan</h1>
     <p th:text="'Markah: ' + ${score} + '/' + ${total}">Markah</p>
     <a th:href="@{/quiz}">Cuba lagi</a>
+    <p th:each="item : ${feedback}" th:text="${item}">Feedback</p>
 </body>
 
 </html>

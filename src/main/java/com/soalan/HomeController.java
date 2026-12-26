@@ -1,5 +1,6 @@
 package com.soalan;
 import java.util.Map;
+import java.time.LocalDate;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -46,23 +47,46 @@ public class HomeController {
     }
 
     @GetMapping("/quiz")
-    public String quiz(Model model){
-        model.addAttribute("questions", questions);
-        model.addAttribute("options", options);
+    public String quiz(Model model) {
+        String[] todayQuestions = new String[10];
+        String[][] todayOptions = new String[10][];
+        int start = todayStart();
+
+        for (int i = 0; i < 10; i++) {
+            int index = (start + i) % questions.length;
+            todayQuestions[i] = questions[index];
+            todayOptions[i] = options[index];
+        }
+
+        model.addAttribute("questions", todayQuestions);
+        model.addAttribute("options", todayOptions);
         return "quiz";
     }
 
     @PostMapping("/quiz")
     public String checkAnswer(@RequestParam Map<String, String> form, Model model) {
         int score =0;
+        int start = todayStart();
+        String[] feedback = new String[10];
         for (int i = 0; i < questions.length; i++){
+            int index = (start + i) % questions.length;
             String picked = form.get("q" + i);
-            if (String.valueOf(correctAnswers[i]).equals(picked)){
+            if (correctAnswers[index].equals(picked)){
                 score++;
+                feedback[i] = "Soalan " + (i + 1) + " : " + questions[index] + " : Betul!";
+            } else {
+                int correct = Integer.parseInt(correctAnswers[index]);
+                feedback[i] = "Soalan " + (i + 1) + " : " + questions[index] + " : Salah. Jawapan: " + options[index][correct];
             }
         }
         model.addAttribute("score", score); 
-        model.addAttribute("total", questions.length);
+        model.addAttribute("total", 10);
+        model.addAttribute("feedback", feedback);
         return "result";
+    }
+
+    private int todayStart(){
+        long day = LocalDate.now().toEpochDay();
+        return (int) ((day*10)) % questions.length;
     }
 }
